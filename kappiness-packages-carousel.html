@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kappiness – Therapy Packages</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/700.css">
+<style>
+  /* ===== Kappiness package carousel — all styles scoped to .kp-packages ===== */
+  .kp-packages {
+    --kp-dark: #4A2608;
+    --kp-brown: #8A4410;
+    --kp-orange: #B9650C;
+    --kp-cream: #FBF6F0;
+    --kp-sand: #F2E6D8;
+    --kp-line: #E6D5C2;
+    --kp-text: #3A2412;
+    --kp-muted: #7A6150;
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--kp-text);
+    background: var(--kp-cream);
+    padding: 64px 0 56px;
+    box-sizing: border-box;
+  }
+  .kp-packages *, .kp-packages *::before, .kp-packages *::after { box-sizing: inherit; }
+
+  .kp-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  .kp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+  .kp-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--kp-orange); margin: 0 0 8px; }
+  .kp-title { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 700; color: var(--kp-dark); margin: 0 0 10px; }
+  .kp-sub { font-size: 16px; line-height: 1.55; color: var(--kp-muted); margin: 0; max-width: 520px; }
+
+  .kp-nav { display: flex; gap: 10px; }
+  .kp-arrow {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1.5px solid var(--kp-brown); background: transparent; color: var(--kp-brown);
+    display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, opacity .2s;
+  }
+  .kp-arrow:hover:not(:disabled) { background: var(--kp-brown); color: #fff; }
+  .kp-arrow:disabled { opacity: .3; cursor: default; }
+  .kp-arrow:focus-visible { outline: 3px solid var(--kp-orange); outline-offset: 2px; }
+
+  /* Track */
+  .kp-track {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; padding: 18px 20px 24px; margin: 0 -20px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .kp-track::-webkit-scrollbar { display: none; }
+
+  /* Card */
+  .kp-card {
+    flex: 0 0 calc((100% - 60px) / 3.4);
+    min-width: 270px;
+    scroll-snap-align: start;
+    background: #fff; border: 1px solid var(--kp-line); border-radius: 22px;
+    padding: 28px 24px 24px; display: flex; flex-direction: column;
+    position: relative; transition: transform .25s, box-shadow .25s;
+  }
+  .kp-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(74,38,8,.12); }
+
+  .kp-card.is-featured { background: var(--kp-dark); border-color: var(--kp-dark); color: #fff; }
+  .kp-badge {
+    position: absolute; top: -12px; left: 24px;
+    background: var(--kp-orange); color: #fff; font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px;
+  }
+
+  .kp-count { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .kp-num { font-size: 56px; font-weight: 700; line-height: 1; color: var(--kp-brown); }
+  .kp-card.is-featured .kp-num { color: #F0A85A; }
+  .kp-unit { font-size: 17px; font-weight: 600; color: var(--kp-dark); }
+  .kp-card.is-featured .kp-unit { color: #fff; }
+  .kp-tag { font-size: 14px; color: var(--kp-muted); margin: 0 0 22px; }
+  .kp-card.is-featured .kp-tag { color: #E5CDB4; }
+
+  .kp-price { font-size: 32px; font-weight: 700; color: var(--kp-dark); line-height: 1.1; }
+  .kp-card.is-featured .kp-price { color: #fff; }
+  .kp-was { font-size: 14px; color: var(--kp-muted); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+  .kp-card.is-featured .kp-was { color: #CDB095; }
+
+  .kp-save {
+    display: inline-block; margin: 12px 0 20px; padding: 6px 12px; border-radius: 999px;
+    background: var(--kp-sand); color: var(--kp-brown); font-size: 13px; font-weight: 600;
+  }
+  .kp-card.is-featured .kp-save { background: rgba(240,168,90,.18); color: #F0A85A; }
+
+  .kp-list { list-style: none; padding: 18px 0 0; margin: 0 0 24px; border-top: 1px dashed var(--kp-line); font-size: 14.5px; }
+  .kp-card.is-featured .kp-list { border-top-color: rgba(255,255,255,.2); }
+  .kp-list li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; line-height: 1.4; }
+  .kp-list li::before {
+    content: ""; flex: 0 0 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--kp-orange);
+  }
+
+  .kp-btn {
+    margin-top: auto; display: block; text-align: center; text-decoration: none;
+    padding: 14px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1.5px solid var(--kp-brown); color: var(--kp-brown); background: transparent;
+    transition: background .2s, color .2s;
+  }
+  .kp-btn:hover { background: var(--kp-brown); color: #fff; }
+  .kp-card.is-featured .kp-btn { background: var(--kp-orange); border-color: var(--kp-orange); color: #fff; }
+  .kp-card.is-featured .kp-btn:hover { background: #fff; color: var(--kp-dark); border-color: #fff; }
+  .kp-btn:focus-visible { outline: 3px solid var(--kp-orange); outline-offset: 3px; }
+
+  /* Dots */
+  .kp-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .kp-dot {
+    width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0;
+    background: var(--kp-line); cursor: pointer; transition: width .25s, background .25s;
+  }
+  .kp-dot.is-active { width: 28px; background: var(--kp-brown); }
+  .kp-dot:focus-visible { outline: 3px solid var(--kp-orange); outline-offset: 2px; }
+
+  /* Notes */
+  .kp-notes {
+    margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+  }
+  .kp-note { background: #fff; border: 1px solid var(--kp-line); border-radius: 16px; padding: 16px 18px; font-size: 14px; line-height: 1.5; color: var(--kp-muted); }
+  .kp-note strong { display: block; color: var(--kp-dark); font-size: 14.5px; margin-bottom: 2px; }
+
+  @media (max-width: 900px) { .kp-card { flex-basis: calc((100% - 20px) / 1.9); } }
+  @media (max-width: 560px) {
+    .kp-packages { padding: 48px 0 40px; }
+    .kp-card { flex-basis: 84%; min-width: 0; }
+    .kp-nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kp-track { scroll-behavior: auto; }
+    .kp-card, .kp-dot, .kp-arrow, .kp-btn { transition: none; }
+  }
+</style>
+</head>
+<body style="margin:0">
+
+<!-- ===== Kappiness package carousel: copy from here ===== -->
+<section class="kp-packages" id="packages" aria-labelledby="kp-title">
+  <div class="kp-wrap">
+    <div class="kp-head">
+      <div>
+        <p class="kp-eyebrow">Therapy Packages</p>
+        <h2 class="kp-title" id="kp-title">Commit to your journey, save as you go</h2>
+        <p class="kp-sub">Flexible session packages with tiered savings. A regular individual session is ₹1,800.</p>
+      </div>
+      <div class="kp-nav">
+        <button class="kp-arrow" type="button" data-dir="-1" aria-label="Previous packages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="kp-arrow" type="button" data-dir="1" aria-label="Next packages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="kp-track" role="region" aria-roledescription="carousel" aria-label="Session packages" tabindex="0">
+
+      <article class="kp-card" aria-label="5-session package">
+        <div class="kp-count"><span class="kp-num">5</span><span class="kp-unit">Sessions</span></div>
+        <p class="kp-tag">A gentle start</p>
+        <div class="kp-price">₹8,100<span class="kp-was">₹9,000</span></div>
+        <span class="kp-save">Save ₹900 · 10% off</span>
+        <ul class="kp-list">
+          <li>₹1,620 per session unit</li>
+          <li>Individual or couple sessions</li>
+        </ul>
+        <a class="kp-btn" href="https://wa.me/919656191761?text=Hi%20Kappiness%2C%20I%27d%20like%20to%20book%20the%205-Session%20Package%20%28%E2%82%B98%2C100%29." target="_blank" rel="noopener">Book this package</a>
+      </article>
+
+      <article class="kp-card" aria-label="10-session package">
+        <div class="kp-count"><span class="kp-num">10</span><span class="kp-unit">Sessions</span></div>
+        <p class="kp-tag">Build steady momentum</p>
+        <div class="kp-price">₹15,300<span class="kp-was">₹18,000</span></div>
+        <span class="kp-save">Save ₹2,700 · 15% off</span>
+        <ul class="kp-list">
+          <li>₹1,530 per session unit</li>
+          <li>Individual or couple sessions</li>
+        </ul>
+        <a class="kp-btn" href="https://wa.me/919656191761?text=Hi%20Kappiness%2C%20I%27d%20like%20to%20book%20the%2010-Session%20Package%20%28%E2%82%B915%2C300%29." target="_blank" rel="noopener">Book this package</a>
+      </article>
+
+      <article class="kp-card" aria-label="15-session package">
+        <div class="kp-count"><span class="kp-num">15</span><span class="kp-unit">Sessions</span></div>
+        <p class="kp-tag">Room for deeper work</p>
+        <div class="kp-price">₹21,600<span class="kp-was">₹27,000</span></div>
+        <span class="kp-save">Save ₹5,400 · 20% off</span>
+        <ul class="kp-list">
+          <li>₹1,440 per session unit</li>
+          <li>Individual or couple sessions</li>
+        </ul>
+        <a class="kp-btn" href="https://wa.me/919656191761?text=Hi%20Kappiness%2C%20I%27d%20like%20to%20book%20the%2015-Session%20Package%20%28%E2%82%B921%2C600%29." target="_blank" rel="noopener">Book this package</a>
+      </article>
+
+      <article class="kp-card" aria-label="20-session package">
+        <div class="kp-count"><span class="kp-num">20</span><span class="kp-unit">Sessions</span></div>
+        <p class="kp-tag">Sustained growth</p>
+        <div class="kp-price">₹28,000<span class="kp-was">₹36,000</span></div>
+        <span class="kp-save">Save ₹8,000 · 22% off</span>
+        <ul class="kp-list">
+          <li>₹1,400 per session unit</li>
+          <li>Individual or couple sessions</li>
+        </ul>
+        <a class="kp-btn" href="https://wa.me/919656191761?text=Hi%20Kappiness%2C%20I%27d%20like%20to%20book%20the%2020-Session%20Package%20%28%E2%82%B928%2C000%29." target="_blank" rel="noopener">Book this package</a>
+      </article>
+
+      <article class="kp-card is-featured" aria-label="25-session package, best value">
+        <span class="kp-badge">Best value</span>
+        <div class="kp-count"><span class="kp-num">25</span><span class="kp-unit">Sessions</span></div>
+        <p class="kp-tag">Your long-term journey</p>
+        <div class="kp-price">₹33,000<span class="kp-was">₹45,000</span></div>
+        <span class="kp-save">Save ₹12,000 · 27% off</span>
+        <ul class="kp-list">
+          <li>₹1,320 per session unit, our lowest</li>
+          <li>Individual or couple sessions</li>
+        </ul>
+        <a class="kp-btn" href="https://wa.me/919656191761?text=Hi%20Kappiness%2C%20I%27d%20like%20to%20book%20the%2025-Session%20Package%20%28%E2%82%B933%2C000%29." target="_blank" rel="noopener">Book this package</a>
+      </article>
+
+    </div>
+
+    <div class="kp-dots" role="tablist" aria-label="Choose package"></div>
+
+    <div class="kp-notes">
+      <div class="kp-note"><strong>How units work</strong>An individual session (45–60 min) uses 1 unit. A couple session (2 hrs) uses 2 units.</div>
+      <div class="kp-note"><strong>Advance payment</strong>Package fees are settled before your first scheduled session.</div>
+      <div class="kp-note"><strong>24-hour notice</strong>Reschedule at least 24 hours ahead to avoid being charged for the session.</div>
+      <div class="kp-note"><strong>Validity</strong>Packages are non-refundable and valid for a set period from the date of purchase.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('.kp-packages');
+  if (!root) return;
+  var track = root.querySelector('.kp-track');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.kp-card'));
+  var dotsWrap = root.querySelector('.kp-dots');
+  var arrows = root.querySelectorAll('.kp-arrow');
+
+  cards.forEach(function (card, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'kp-dot';
+    d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', card.getAttribute('aria-label'));
+    d.addEventListener('click', function () { goTo(i); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = dotsWrap.querySelectorAll('.kp-dot');
+
+  function step() {
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  }
+  function goTo(i) {
+    track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+  }
+  function update() {
+    var idx = Math.round(track.scrollLeft / step());
+    var max = track.scrollWidth - track.clientWidth - 2;
+    if (track.scrollLeft >= max) idx = cards.length - 1;
+    dots.forEach(function (d, i) {
+      d.classList.toggle('is-active', i === idx);
+      d.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    arrows[0].disabled = track.scrollLeft <= 2;
+    arrows[1].disabled = track.scrollLeft >= max;
+  }
+
+  arrows.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' });
+    });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); track.scrollBy({ left: -step(), behavior: 'smooth' }); }
+  });
+
+  var t;
+  track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<!-- ===== Kappiness package carousel: copy to here ===== -->
+
+</body>
+</html>
